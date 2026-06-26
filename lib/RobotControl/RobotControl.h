@@ -7,7 +7,7 @@
 // --- 引脚与传感器 ---
 extern ServoTimer2 m05_servo[4];   // M05 舵机驱动四轮 (LF, LB, RF, RB)
 extern int Car_DC_Motor_Pin[4];    // 舵机引脚 {7,11,8,12}
-extern int Gray_SensorPin[3];      // 灰度传感器 {A0, A4, A2}
+extern int Gray_SensorPin[4];      // 灰度传感器 {A0, A4, A2}
 extern int motor_num;              // 电机数量 = 4
 extern int Car_Head_Gray_SensorPin_Num; // 灰度传感器数量 = 3
 

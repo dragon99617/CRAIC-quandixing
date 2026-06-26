@@ -4,7 +4,7 @@
 #include <Arduino.h>
 
 
-const int MAIXCAM_RX_PIN = 2; // Uno D2 <- MaixCam TX
+const int MAIXCAM_RX_PIN = 13; // Uno D2 <- MaixCam TX
 const int MAIXCAM_TX_PIN = 5; // 占位
 
 
