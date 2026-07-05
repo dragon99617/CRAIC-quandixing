@@ -8,7 +8,7 @@
 const int X_TARGET = 100;
 const int X_TOLERANCE = 15;
 const unsigned long ACTION_COOLDOWN_MS = 2700;
-const int TARGET_CLASS_ID = 1;
+const int TARGET_CLASS_ID = 0;//圆形是0，三角形是1，黑色正方形是2，绿色正方形是3，要投什么在这改
 
 // Gray sensor debug mode: print three analog values and keep the car stopped.
 const bool GRAY_DEBUG_ONLY = false;
@@ -39,18 +39,12 @@ void begin()
 {
   manipulator.ArmresetPose();
   delay(1000);
-  Car_Move(Back, 200, 200);
-  delay(250);
   Car_Move(Stop, 0, 0);
   manipulator.ClawresetPose();
-  delay(1000);
-  manipulator.ArmresetPose1();
-  delay(1000);
+  delay(9000);
   Car_Move(Forward, 160, 200);
   delay(1000);
-  manipulator.ArmresetPose2();
-  delay(1000);
-  Car_Move(Forward, 160, 200);
+  Car_Move(Forward, 255, 255);
   delay(9000);
   Car_Move(Stop, 0, 0);
 }
@@ -96,15 +90,15 @@ void loop()
     MaixCamParseResult result = maixcam.readPacket(maixSerial, packet);
     if (result == MAIXCAM_VALID_PACKET) {
       last_centerX = packet.centerX;
-      if (packet.classId == (TARGET_CLASS_ID == 1 ? 0 : 1) &&
+      if (packet.classId == TARGET_CLASS_ID &&
           abs(packet.centerX - X_TARGET) <= X_TOLERANCE &&
           (now - last_action_ms) >= ACTION_COOLDOWN_MS) {
         if (manipulator.startGrabSequence(now)) {
           last_action_ms = now;
-          // Serial.print("[CAM] classId=");
-          // Serial.print(packet.classId);
-          // Serial.print(" centerX=");
-          // Serial.println(packet.centerX);
+          //Serial.print("[CAM] classId=");
+          //Serial.print(packet.classId);
+          //Serial.print(" centerX=");
+          //Serial.println(packet.centerX);
         }
       }
     }

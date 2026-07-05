@@ -7,7 +7,7 @@ int motor_num = 4;
 int Car_Head_Gray_SensorPin_Num = 4;
 
 // Tracking PID parameters. Keep KI at 0 while tuning line following.
-static const float TRK_KP = 0.12f;
+static const float TRK_KP = 0.15f;
 static const float TRK_KI = 0.0f;
 static const float TRK_KD = 0.0015f;
 
@@ -29,8 +29,8 @@ static bool g_trk_has_seen_line = false;
 static unsigned long g_trk_all_white_start_ms = 0;
 static unsigned long g_trk_all_white_time_ms = 0;
 
-static int g_sensor_min[4] = {350, 350, 350, 80};
-static int g_sensor_max[4] = {980, 980, 980, 270};
+static int g_sensor_min[4] = {150, 150, 100, 80};
+static int g_sensor_max[4] = {600, 600, 370, 270};
 
 void Motor_Sensor_Init()
 {

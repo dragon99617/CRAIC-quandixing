@@ -41,7 +41,7 @@ private:
   // 角度参数统一放在类内，后续只需改这里即可调动作
   static const int ARM_REST_ANGLE = 50;
   static const int ARM_WORK_ANGLE = 137;
-  static const int CLAW_CLOSE_ANGLE = 210; 
+  static const int CLAW_CLOSE_ANGLE = 225; 
   static const int CLAW_OPEN_ANGLE = 270;
 
   static const int ARM_STEP_DEG = 3;

@@ -17,22 +17,22 @@ MaixCamParseResult MaixCamProtocol::readPacket(Stream &stream, MaixCamPacket &pa
       rxBuf[idx] = '\0';
       idx = 0;
 
-      // Serial.print("[MAIX RX] line=\"");
-      // Serial.print(rxBuf);
-      // Serial.println("\"");
+       //Serial.print("[MAIX RX] line=\"");
+       //Serial.print(rxBuf);
+       //Serial.println("\"");
 
       int classId = 0;
       int centerX = 0;
       if (sscanf(rxBuf, "%d,%d", &classId, &centerX) == 2) {
         packet.classId = classId;
         packet.centerX = centerX;
-        // Serial.print("[MAIX OK] classId=");
-        // Serial.print(packet.classId);
-        // Serial.print(" centerX=");
-        // Serial.println(packet.centerX);
+         //Serial.print("[MAIX OK] classId=");
+         //Serial.print(packet.classId);
+         //Serial.print(" centerX=");
+         //Serial.println(packet.centerX);
         return MAIXCAM_VALID_PACKET;
       }
-      // Serial.println("[MAIX ERR] invalid packet format");
+       //Serial.println("[MAIX ERR] invalid packet format");
       return MAIXCAM_INVALID_PACKET;
     }
 
@@ -41,7 +41,7 @@ MaixCamParseResult MaixCamProtocol::readPacket(Stream &stream, MaixCamPacket &pa
     } else {
       // 超长包直接丢弃，避免污染下一帧
       idx = 0;
-      // Serial.println("[MAIX ERR] receive buffer overflow");
+       //Serial.println("[MAIX ERR] receive buffer overflow");
     }
   }
 
